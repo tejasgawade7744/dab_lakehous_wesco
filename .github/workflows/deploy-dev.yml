@@ -1,9 +1,7 @@
 
 name: 'Development deployment'
 
-concurrency:
-  group: development-deployment
-  cancel-in-progress: false
+concurrency: 1
 
 on:
   push:

@@ -1,0 +1,32 @@
+
+name: 'Development deployment'
+
+concurrency:
+  group: development-deployment
+  cancel-in-progress: false
+
+on:
+  push:
+    branches:
+      - dev
+    paths:
+      - 'lakehouse_analytics/**'
+
+jobs:
+  deploy:
+    name: 'Deploy DEV bundle'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Install Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Deploy bundle to DEV
+        run: databricks bundle deploy
+        working-directory: lakehouse_analytics
+        env:
+          DATABRICKS_TOKEN: ${{ secrets.DEV_SP_TOKEN }}
+          DATABRICKS_BUNDLE_ENV: dev

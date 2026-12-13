@@ -6,13 +6,13 @@ concurrency: 1
 on:
   push:
     branches:
-      - dev
+      - main
     paths:
       - 'lakehouse_analytics/**'
 
 jobs:
   deploy:
-    name: 'Deploy DEV bundle'
+    name: 'Deploy Prod bundle'
     runs-on: ubuntu-latest
 
     steps:
@@ -22,9 +22,9 @@ jobs:
       - name: Install Databricks CLI
         uses: databricks/setup-cli@main
 
-      - name: Deploy bundle to DEV
+      - name: Deploy bundle to prod
         run: databricks bundle deploy
         working-directory: lakehouse_analytics
         env:
           DATABRICKS_TOKEN: ${{ secrets.DEV_SP_TOKEN }}
-          DATABRICKS_BUNDLE_ENV: dev
+          DATABRICKS_BUNDLE_ENV: prod
